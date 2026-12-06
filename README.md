@@ -44,6 +44,11 @@ Key backend files:
 - config.php – Application configuration
 - response.php – Standardized API responses
 
+### Relevant API Endpoints
+
+- `POST /backend/public/api/approveOutbreak.php` – Approves a pending outbreak report. Requires an authenticated administrator session and a JSON request body containing the outbreak `id`. Returns a success message when the report is approved; reports that are missing or already processed return an error.
+- `GET /backend/public/api/homepageMapPoints.php` – Returns outbreak records for the homepage map. Requires an authenticated session and includes only records with a null or `approved` status. Optional `disease` and `disease_type` query parameters filter the results. Records are ordered by report date, newest first.
+
 ---
 
 ### Database
