@@ -3,6 +3,22 @@ declare(strict_types=1);
 
 require __DIR__ . '/../../src/db.php';
 
+session_start();
+
+// Only logged in admins can export the outbreaks table
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => false, 'error' => 'You must be logged in']);
+    exit;
+}
+if ((int)($_SESSION['is_admin'] ?? 0) !== 1) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => false, 'error' => 'Only admins can export reports']);
+    exit;
+}
+
 // Allow cross-origin download requests from the frontend.
 header('Access-Control-Allow-Origin: *');
 
