@@ -28,6 +28,13 @@ if (!isset($_SESSION['user_id']) || !is_numeric($_SESSION['user_id'])) {
     exit;
 }
 
+// Only admins can reject reports
+if ((int)($_SESSION['is_admin'] ?? 0) !== 1) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Only admins can reject reports']);
+    exit;
+}
+
 // Read POST JSON
 $input = json_decode(file_get_contents('php://input'), true);
 if (!isset($input['id']) || !is_numeric($input['id'])) {
